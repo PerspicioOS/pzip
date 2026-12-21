@@ -1,0 +1,46 @@
+Source: pzip
+Section: utils
+Priority: optional
+Maintainer: Perspicio OS <contato@perspicio.invalid>
+Build-Depends: debhelper-compat (= 13),
+               cmake (>= 3.21),
+               ninja-build,
+               7zip,
+               libarchive-dev (>= 3.4),
+               zlib1g-dev,
+               qt6-base-dev (>= 6.7),
+               qt6-declarative-dev (>= 6.7),
+               qt6-declarative-dev-tools (>= 6.7),
+               qml6-module-perspicio-ui (>= 0.1.0)
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+Homepage: https://github.com/PerspicioOS/pzip
+Vcs-Git: https://github.com/PerspicioOS/pzip.git
+
+Package: pzip
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends},
+         7zip,
+         qml6-module-qtquick,
+         qml6-module-qtquick-controls,
+         qml6-module-qtquick-dialogs,
+         qml6-module-qtquick-layouts,
+         qml6-module-qtquick-window,
+         qml6-module-qtquick-templates,
+         qml6-module-qtqml-workerscript,
+         qml6-module-perspicio-ui (>= 0.1.0),
+         qml6-module-perspicio-ui (<< 0.2~),
+         qt6-svg-plugins
+Recommends: breeze-icon-theme, shared-mime-info
+Suggests: 7zip-rar
+Description: arquivos compactados do Perspicio OS
+ Gerenciador de arquivos compactados nativo do Perspicio OS, feito em C++
+ com Qt 6. Abre, cria e extrai ZIP, 7Z, TAR, GZ, XZ e BZ2, e extrai RAR.
+ Aceita senha em ZIP e 7Z, extração seletiva e arrastar e soltar.
+ .
+ A extração não segue links nem sai da pasta escolhida, confere a
+ integridade e interrompe arquivos feitos para encher o disco. Sem
+ telemetria e sem internet. A aparência vem do Perspicio UI.
+ .
+ RARs protegidos por senha precisam do pacote 7zip-rar (non-free).
+ Instalar o PZip não remove nem substitui o Ark.

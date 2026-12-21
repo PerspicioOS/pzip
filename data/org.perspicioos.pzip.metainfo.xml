@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Copyright (c) 2026 Perspicio OS -->
+<component type="desktop-application">
+  <id>org.perspicioos.pzip</id>
+  <metadata_license>MIT</metadata_license>
+  <project_license>MIT</project_license>
+  <name>PZip</name>
+  <summary>Open, create and extract compressed files</summary>
+  <summary xml:lang="pt-BR">Abrir, criar e extrair arquivos compactados</summary>
+  <developer id="org.perspicioos">
+    <name>Perspicio OS</name>
+  </developer>
+  <description>
+    <p>PZip is the archive manager of Perspicio OS: small, safe and offline, with the Liquid Glass look of the system.</p>
+    <p xml:lang="pt-BR">O PZip é o gerenciador de arquivos compactados do Perspicio OS: pequeno, seguro e sem internet, com o visual Liquid Glass do sistema.</p>
+    <ul>
+      <li>ZIP, 7Z, TAR, GZ, XZ and BZ2, plus RAR extraction</li>
+      <li xml:lang="pt-BR">ZIP, 7Z, TAR, GZ, XZ e BZ2, além de extração de RAR</li>
+      <li>Password protection in ZIP and 7Z</li>
+      <li xml:lang="pt-BR">Proteção por senha em ZIP e 7Z</li>
+      <li>Protection against dangerous paths, links and decompression bombs</li>
+      <li xml:lang="pt-BR">Proteção contra caminhos e links perigosos e contra arquivos feitos para encher o disco</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">pzip.desktop</launchable>
+  <url type="homepage">https://github.com/PerspicioOS/pzip</url>
+  <provides>
+    <binary>pzip</binary>
+  </provides>
+  <categories>
+    <category>Utility</category>
+    <category>Archiving</category>
+  </categories>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.1.0" date="2026-12-21">
+      <description>
+        <p>First version.</p>
+        <p xml:lang="pt-BR">Primeira versão.</p>
+      </description>
+    </release>
+  </releases>
+</component>

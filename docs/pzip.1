@@ -1,0 +1,31 @@
+.TH PZIP 1 "dezembro de 2026" "PZip 0.1.0" "Perspicio OS"
+.SH NOME
+pzip \- arquivos compactados do Perspicio OS
+.SH SINOPSE
+.B pzip
+[\fIarquivo\fR]
+.br
+.B pzip \-\-compress
+\fIsaída\fR [\fB\-l\fR \fIn\fR] [\fB\-p\fR] \fIitens\fR...
+.br
+.B pzip \-\-extract\-here
+\fIarquivo\fR...
+.br
+.B pzip \-\-extract\-to
+\fIpasta\fR \fIarquivo\fR...
+.SH DESCRIÇÃO
+Sem opções, abre a janela. As demais formas funcionam no terminal, ou numa janela com
+.BR \-\-gui .
+Formatos: ZIP, 7Z, TAR, TAR.GZ, TAR.XZ, TAR.BZ2, GZ, XZ, BZ2 e, só para extrair, RAR.
+.PP
+Se um arquivo já existe, o pzip pergunta; fora de um terminal, é preciso escolher
+.BR \-\-overwrite ", " \-\-skip " ou " \-\-keep\-both .
+Todas as opções:
+.BR "pzip \-\-help" .
+.SH CÓDIGO DE SAÍDA
+0 certo; 1 concluído, com itens recusados ou com erro; 2 uso errado; 3 falha.
+.SH ARQUIVOS
+.I ~/.config/Perspicio/PZip.conf
+.SH VEJA TAMBÉM
+.BR 7z (1),
+.BR bsdtar (1)

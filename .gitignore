@@ -1,0 +1,11 @@
+build/
+build-*/
+!build-deb.sh
+obj-*/
+debian/.debhelper/
+debian/pzip/
+debian/files
+debian/*.log
+debian/*.substvars
+debian/debhelper-build-stamp
+*.user

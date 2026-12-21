@@ -1,0 +1,16 @@
+[Desktop Entry]
+Type=Application
+Name=PZip
+GenericName=Archive Manager
+GenericName[pt_BR]=Gerenciador de arquivos compactados
+Comment=Open, create and extract compressed files
+Comment[pt_BR]=Abrir, criar e extrair arquivos compactados
+Exec=pzip %f
+TryExec=pzip
+Icon=pzip
+Terminal=false
+StartupNotify=true
+StartupWMClass=pzip
+Categories=Utility;Archiving;Compression;
+MimeType=application/zip;application/x-7z-compressed;application/x-tar;application/x-compressed-tar;application/x-xz-compressed-tar;application/x-bzip-compressed-tar;application/x-bzip2-compressed-tar;application/gzip;application/x-xz;application/x-bzip;application/x-bzip2;application/vnd.rar;application/x-rar;
+Keywords=zip;7z;tar;rar;gz;xz;archive;compress;extract;compactar;descompactar;extrair;

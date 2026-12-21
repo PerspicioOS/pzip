@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <!-- PZip · ícone oficial (MIT, Copyright (c) 2026 Perspicio OS) -->
+  <!-- Mesma linguagem dos ícones do Perspicio (sombra suave, borda clara de vidro e brilho no
+       alto), em verde-azulado: um pacote fechado por um zíper, com o puxador em âmbar. -->
+  <defs>
+    <linearGradient id="back" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2FC3B4"/>
+      <stop offset="1" stop-color="#0F6F7E"/>
+    </linearGradient>
+    <linearGradient id="tape" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0E5563"/>
+      <stop offset="1" stop-color="#0A3E4B"/>
+    </linearGradient>
+    <linearGradient id="pull" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFC768"/>
+      <stop offset="1" stop-color="#F29A2E"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.30"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="135%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#0B1020" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+  <g filter="url(#shadow)">
+    <rect x="28" y="28" width="200" height="196" rx="46" fill="url(#back)"/>
+  </g>
+  <path d="M74 29 H182 Q227 29 227 74 V108 Q128 92 29 108 V74 Q29 29 74 29 Z" fill="url(#shine)"/>
+  <!-- fita e dentes do zíper -->
+  <rect x="108" y="28" width="40" height="116" fill="url(#tape)"/>
+  <g fill="#E9F7F5">
+    <rect x="113" y="38" width="17" height="9" rx="3"/>
+    <rect x="126" y="52" width="17" height="9" rx="3"/>
+    <rect x="113" y="66" width="17" height="9" rx="3"/>
+    <rect x="126" y="80" width="17" height="9" rx="3"/>
+    <rect x="113" y="94" width="17" height="9" rx="3"/>
+    <rect x="126" y="108" width="17" height="9" rx="3"/>
+  </g>
+  <!-- cursor e puxador -->
+  <rect x="106" y="122" width="44" height="34" rx="12" fill="url(#pull)"/>
+  <path d="M114 152 H142 V182 Q142 196 128 196 Q114 196 114 182 Z" fill="url(#pull)"/>
+  <rect x="122" y="166" width="12" height="18" rx="6" fill="#0C4A58"/>
+  <rect x="29" y="29" width="198" height="194" rx="45" fill="none" stroke="#FFFFFF" stroke-opacity="0.32" stroke-width="2"/>
+</svg>
