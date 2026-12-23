@@ -88,7 +88,7 @@ install(FILES docs/pzip.1 DESTINATION ${CMAKE_INSTALL_MANDIR}/man1)
 install(FILES assets/icons/pzip.svg DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps)
 
 # ---------- Testes ----------
-if(PZIP_BUILD_TESTS AND EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/tests/CMakeLists.txt")
+if(PZIP_BUILD_TESTS)
     enable_testing()
     add_subdirectory(tests)
 endif()

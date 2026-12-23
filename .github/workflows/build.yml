@@ -1,0 +1,99 @@
+name: Build PZip
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+  id-token: write
+  attestations: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    container:
+      image: debian:13
+
+    steps:
+      - name: Prepare environment
+        run: |
+          apt-get update
+          apt-get install -y \
+            ca-certificates curl gnupg git \
+            build-essential dpkg-dev devscripts
+
+      - name: Checkout source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+
+      - name: Configure Perspicio APT
+        run: |
+          mkdir -p /usr/share/keyrings
+
+          curl -fsSL \
+            https://perspicioos.github.io/perspicio-apt/perspicio-archive-keyring.gpg \
+            -o /tmp/perspicio-keyring.gpg
+
+          fingerprint=$(gpg --batch --show-keys \
+            --with-colons /tmp/perspicio-keyring.gpg \
+            | awk -F: '$1=="fpr" {print $10; exit}')
+
+          test "$fingerprint" = \
+            "928835D6B1895DBEF26A6A0BDA7142CEA4858DE9"
+
+          install -m 0644 /tmp/perspicio-keyring.gpg \
+            /usr/share/keyrings/perspicio-archive-keyring.gpg
+
+          echo "deb [signed-by=/usr/share/keyrings/perspicio-archive-keyring.gpg] https://perspicioos.github.io/perspicio-apt trixie main" \
+            > /etc/apt/sources.list.d/perspicio.list
+
+          apt-get update
+
+      - name: Install build dependencies
+        run: |
+          apt-get build-dep -y .
+
+      - name: Validate version
+        run: |
+          version=$(dpkg-parsechangelog -S Version)
+          echo "Package version: $version"
+
+          if [ "$GITHUB_REF_TYPE" = "tag" ]; then
+            test "$GITHUB_REF_NAME" = "v$version"
+          fi
+
+      - name: Build and test
+        run: |
+          dpkg-buildpackage -us -uc -b
+
+      - name: Validate packages
+        run: |
+          mkdir -p artifacts
+          cp ../*.deb artifacts/
+
+          cd artifacts
+
+          for package in *.deb; do
+            dpkg-deb --info "$package"
+          done
+
+          sha256sum *.deb > SHA256SUMS
+          sha256sum -c SHA256SUMS
+
+      - name: Generate build provenance
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6
+        with:
+          subject-path: artifacts/*.deb
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: pzip-debian13-amd64
+          path: artifacts/
+          if-no-files-found: error
+          retention-days: 30
