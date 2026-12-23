@@ -1,6 +1,6 @@
 # PZip — Perspicio Zip
 
-Gerenciador de arquivos compactados do **Perspicio OS** (versão 0.1.0).
+Gerenciador de arquivos compactados do **Perspicio OS** (versão 0.1.1).
 C++17, Qt 6, QML e Perspicio UI. Licença MIT.
 
 ![Tema claro](docs/images/claro.png)
@@ -15,7 +15,7 @@ C++17, Qt 6, QML e Perspicio UI. Licença MIT.
 
 ```sh
 ./build-deb.sh
-sudo apt install ../pzip_0.1.0_amd64.deb
+sudo apt install ../pzip_0.1.1_amd64.deb
 ```
 
 Só compilar e testar: `./build.sh`. O Ark não é removido nem alterado.

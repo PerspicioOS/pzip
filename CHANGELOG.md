@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1 — 2026-12-23
+
+- Automated Debian builds and cryptographically verified build provenance.
+
 ## 0.1.0 — 21/12/2026
 
 Primeira versão.

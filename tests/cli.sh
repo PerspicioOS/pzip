@@ -6,7 +6,7 @@ D=$(mktemp -d); trap 'rm -rf "$D"' EXIT; cd "$D"
 fail() { echo "FALHOU: $1" >&2; exit 1; }
 code() { want=$1; shift; got=0; "$@" >/dev/null 2>&1 </dev/null || got=$?; [ "$got" = "$want" ] || fail "código $got em vez de $want: $*"; }
 
-[ "$("$P" --version)" = "pzip 0.1.0" ] || fail version
+[ "$("$P" --version)" = "pzip 0.1.1" ] || fail version
 "$P" --help | grep -q -- --extract-here || fail help
 mkdir -p docs/sub; echo um > docs/um.txt; echo dois > docs/sub/dois.txt; echo solto > solto.txt
 for e in zip 7z tar tar.gz tar.xz tar.bz2; do
